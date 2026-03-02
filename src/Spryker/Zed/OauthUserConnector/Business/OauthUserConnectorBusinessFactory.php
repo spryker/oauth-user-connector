@@ -28,9 +28,6 @@ use Spryker\Zed\OauthUserConnector\OauthUserConnectorDependencyProvider;
  */
 class OauthUserConnectorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\OauthUserConnector\Business\Provider\UserProviderInterface
-     */
     public function createUserProvider(): UserProviderInterface
     {
         return new UserProvider(
@@ -39,9 +36,6 @@ class OauthUserConnectorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\OauthUserConnector\Business\Provider\ScopeProviderInterface
-     */
     public function createScopeProvider(): ScopeProviderInterface
     {
         return new ScopeProvider(
@@ -51,9 +45,6 @@ class OauthUserConnectorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\OauthUserConnector\Business\Installer\OauthUserScopeInstallerInterface
-     */
     public function createOauthUserScopeInstaller(): OauthUserScopeInstallerInterface
     {
         return new OauthUserScopeInstaller(
@@ -62,9 +53,6 @@ class OauthUserConnectorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\OauthUserConnector\Business\Checker\OauthUserScopeAuthorizationCheckerInterface
-     */
     public function createOauthUserScopeAuthorizationChecker(): OauthUserScopeAuthorizationCheckerInterface
     {
         return new OauthUserScopeAuthorizationChecker(
@@ -72,9 +60,6 @@ class OauthUserConnectorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\OauthUserConnector\Business\Checker\BackofficeUserOauthScopeAuthorizationCheckerInterface
-     */
     public function createBackofficeUserOauthScopeAuthorizationChecker(): BackofficeUserOauthScopeAuthorizationCheckerInterface
     {
         return new BackofficeUserOauthScopeAuthorizationChecker(
@@ -82,25 +67,16 @@ class OauthUserConnectorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\OauthUserConnector\Dependency\Facade\OauthUserConnectorToUserFacadeInterface
-     */
     public function getUserFacade(): OauthUserConnectorToUserFacadeInterface
     {
         return $this->getProvidedDependency(OauthUserConnectorDependencyProvider::FACADE_USER);
     }
 
-    /**
-     * @return \Spryker\Zed\OauthUserConnector\Dependency\Facade\OauthUserConnectorToOauthFacadeInterface
-     */
     public function getOauthFacade(): OauthUserConnectorToOauthFacadeInterface
     {
         return $this->getProvidedDependency(OauthUserConnectorDependencyProvider::FACADE_OAUTH);
     }
 
-    /**
-     * @return \Spryker\Zed\OauthUserConnector\Dependency\Service\OauthUserConnectorToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): OauthUserConnectorToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(OauthUserConnectorDependencyProvider::SERVICE_UTIL_ENCODING);

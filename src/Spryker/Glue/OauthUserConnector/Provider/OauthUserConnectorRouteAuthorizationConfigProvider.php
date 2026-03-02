@@ -24,9 +24,6 @@ class OauthUserConnectorRouteAuthorizationConfigProvider implements OauthUserCon
      */
     protected const STRATEGY_NAME = 'UserOauthScope';
 
-    /**
-     * @return \Generated\Shared\Transfer\RouteAuthorizationConfigTransfer
-     */
     public function provide(): RouteAuthorizationConfigTransfer
     {
         return (new RouteAuthorizationConfigTransfer())

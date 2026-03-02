@@ -25,31 +25,16 @@ class OauthUserConnectorToOauthFacadeBridge implements OauthUserConnectorToOauth
         $this->oauthFacade = $oauthFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OauthScopeTransfer $oauthScopeTransfer
-     *
-     * @return \Generated\Shared\Transfer\OauthScopeTransfer
-     */
     public function saveScope(OauthScopeTransfer $oauthScopeTransfer): OauthScopeTransfer
     {
         return $this->oauthFacade->saveScope($oauthScopeTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OauthScopeTransfer $oauthScopeTransfer
-     *
-     * @return \Generated\Shared\Transfer\OauthScopeTransfer|null
-     */
     public function findScopeByIdentifier(OauthScopeTransfer $oauthScopeTransfer): ?OauthScopeTransfer
     {
         return $this->oauthFacade->findScopeByIdentifier($oauthScopeTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OauthClientTransfer $oauthClientTransfer
-     *
-     * @return \Generated\Shared\Transfer\OauthClientTransfer|null
-     */
     public function findClientByIdentifier(OauthClientTransfer $oauthClientTransfer): ?OauthClientTransfer
     {
         return $this->oauthFacade->findClientByIdentifier($oauthClientTransfer);

@@ -13,9 +13,6 @@ use Spryker\Glue\OauthUserConnector\Provider\OauthUserConnectorRouteAuthorizatio
 
 class OauthUserConnectorFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\OauthUserConnector\Provider\OauthUserConnectorRouteAuthorizationConfigProviderInterface
-     */
     public function createOauthUserConnectorRouteAuthorizationConfigProvider(): OauthUserConnectorRouteAuthorizationConfigProviderInterface
     {
         return new OauthUserConnectorRouteAuthorizationConfigProvider();

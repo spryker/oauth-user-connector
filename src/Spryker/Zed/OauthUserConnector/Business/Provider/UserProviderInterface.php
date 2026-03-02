@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\OauthUserTransfer;
 
 interface UserProviderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OauthUserTransfer $oauthUserTransfer
-     *
-     * @return \Generated\Shared\Transfer\OauthUserTransfer
-     */
     public function getOauthUser(OauthUserTransfer $oauthUserTransfer): OauthUserTransfer;
 }

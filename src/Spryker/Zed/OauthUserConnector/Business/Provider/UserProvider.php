@@ -34,10 +34,6 @@ class UserProvider implements UserProviderInterface
      */
     protected $utilEncodingService;
 
-    /**
-     * @param \Spryker\Zed\OauthUserConnector\Dependency\Facade\OauthUserConnectorToUserFacadeInterface $userFacade
-     * @param \Spryker\Zed\OauthUserConnector\Dependency\Service\OauthUserConnectorToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(
         OauthUserConnectorToUserFacadeInterface $userFacade,
         OauthUserConnectorToUtilEncodingServiceInterface $utilEncodingService
@@ -46,11 +42,6 @@ class UserProvider implements UserProviderInterface
         $this->utilEncodingService = $utilEncodingService;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OauthUserTransfer $oauthUserTransfer
-     *
-     * @return \Generated\Shared\Transfer\OauthUserTransfer
-     */
     public function getOauthUser(OauthUserTransfer $oauthUserTransfer): OauthUserTransfer
     {
         $oauthUserTransfer->setIsSuccess(false);
@@ -76,11 +67,6 @@ class UserProvider implements UserProviderInterface
             ->setIsSuccess(true);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OauthUserTransfer $oauthUserTransfer
-     *
-     * @return \Generated\Shared\Transfer\UserTransfer|null
-     */
     protected function findUserTransfer(OauthUserTransfer $oauthUserTransfer): ?UserTransfer
     {
         $userCriteriaTransfer = $this->createUserCriteriaTransfer($oauthUserTransfer->getUsernameOrFail());
@@ -89,11 +75,6 @@ class UserProvider implements UserProviderInterface
         return $userCollectionTransfer->getUsers()->getIterator()->current();
     }
 
-    /**
-     * @param string $username
-     *
-     * @return \Generated\Shared\Transfer\UserCriteriaTransfer
-     */
     protected function createUserCriteriaTransfer(string $username): UserCriteriaTransfer
     {
         $userConditionsTransfer = (new UserConditionsTransfer())

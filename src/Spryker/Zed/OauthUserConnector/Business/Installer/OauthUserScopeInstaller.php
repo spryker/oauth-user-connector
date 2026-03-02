@@ -23,10 +23,6 @@ class OauthUserScopeInstaller implements OauthUserScopeInstallerInterface
      */
     protected $oauthUserConnectorConfig;
 
-    /**
-     * @param \Spryker\Zed\OauthUserConnector\Dependency\Facade\OauthUserConnectorToOauthFacadeInterface $oauthFacade
-     * @param \Spryker\Zed\OauthUserConnector\OauthUserConnectorConfig $oauthUserConnectorConfig
-     */
     public function __construct(
         OauthUserConnectorToOauthFacadeInterface $oauthFacade,
         OauthUserConnectorConfig $oauthUserConnectorConfig
@@ -35,9 +31,6 @@ class OauthUserScopeInstaller implements OauthUserScopeInstallerInterface
         $this->oauthUserConnectorConfig = $oauthUserConnectorConfig;
     }
 
-    /**
-     * @return void
-     */
     public function install(): void
     {
         $userScopes = $this->oauthUserConnectorConfig->getUserScopes();

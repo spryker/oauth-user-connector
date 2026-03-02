@@ -43,11 +43,6 @@ class OauthUserConnectorDependencyProvider extends AbstractBundleDependencyProvi
      */
     public const PLUGINS_USER_TYPE_OAUTH_SCOPE_AUTHORIZATION_CHECKER = 'PLUGINS_USER_TYPE_OAUTH_SCOPE_AUTHORIZATION_CHECKER';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = $this->addUserFacade($container);
@@ -59,11 +54,6 @@ class OauthUserConnectorDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addUserFacade(Container $container): Container
     {
         $container->set(static::FACADE_USER, function (Container $container) {
@@ -73,11 +63,6 @@ class OauthUserConnectorDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addOauthFacade(Container $container): Container
     {
         $container->set(static::FACADE_OAUTH, function (Container $container) {
@@ -87,11 +72,6 @@ class OauthUserConnectorDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addUtilEncodingService(Container $container): Container
     {
         $container->set(static::SERVICE_UTIL_ENCODING, function (Container $container) {
@@ -101,11 +81,6 @@ class OauthUserConnectorDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addUserTypeOauthScopeProviderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_USER_TYPE_OAUTH_SCOPE_PROVIDER, function () {
@@ -123,11 +98,6 @@ class OauthUserConnectorDependencyProvider extends AbstractBundleDependencyProvi
         return [];
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addUserTypeOauthScopeAuthorizationCheckerPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_USER_TYPE_OAUTH_SCOPE_AUTHORIZATION_CHECKER, function () {

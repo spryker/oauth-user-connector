@@ -29,11 +29,6 @@ class OauthUserScopeAuthorizationChecker implements OauthUserScopeAuthorizationC
         $this->userTypeOauthScopeAuthorizationCheckerPlugins = $userTypeOauthScopeAuthorizationCheckerPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AuthorizationRequestTransfer $authorizationRequestTransfer
-     *
-     * @return bool
-     */
     public function authorize(AuthorizationRequestTransfer $authorizationRequestTransfer): bool
     {
         $requestData = $authorizationRequestTransfer->getEntityOrFail()->getData();

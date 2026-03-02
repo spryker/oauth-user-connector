@@ -11,8 +11,5 @@ use Generated\Shared\Transfer\RouteAuthorizationConfigTransfer;
 
 interface OauthUserConnectorRouteAuthorizationConfigProviderInterface
 {
-    /**
-     * @return \Generated\Shared\Transfer\RouteAuthorizationConfigTransfer
-     */
     public function provide(): RouteAuthorizationConfigTransfer;
 }

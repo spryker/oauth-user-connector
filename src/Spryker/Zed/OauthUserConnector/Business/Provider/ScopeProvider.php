@@ -109,11 +109,6 @@ class ScopeProvider implements ScopeProviderInterface
         return array_merge(...$oauthScopeTransfers);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OauthScopeRequestTransfer $oauthScopeRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\UserIdentifierTransfer
-     */
     protected function createUserIdentifierTransfer(OauthScopeRequestTransfer $oauthScopeRequestTransfer): UserIdentifierTransfer
     {
         return (new UserIdentifierTransfer())->fromArray(
@@ -122,9 +117,6 @@ class ScopeProvider implements ScopeProviderInterface
         );
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\OauthScopeTransfer
-     */
     protected function createBackOfficeUserOauthScopeTransfer(): OauthScopeTransfer
     {
         return (new OauthScopeTransfer())

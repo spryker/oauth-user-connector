@@ -38,9 +38,6 @@ class OauthUserScopeProtectedRouteAuthorizationConfigProviderPluginTest extends 
      */
     protected const ERROR_MESSAGE_UNAUTHORIZED_REQUEST = 'Unauthorized request.';
 
-    /**
-     * @return void
-     */
     public function testProvideShouldReturnRouteAuthorizationConfigTransferWithCorrectProperties(): void
     {
         // Arrange

@@ -89,9 +89,6 @@ class GetOauthUserTest extends Unit
         ];
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\OauthUserTransfer
-     */
     protected function createOauthUserTransfer(): OauthUserTransfer
     {
         return (new OauthUserTransfer())

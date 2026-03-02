@@ -22,19 +22,11 @@ class BackofficeUserOauthScopeAuthorizationChecker implements BackofficeUserOaut
      */
     protected OauthUserConnectorConfig $oauthUserConnectorConfig;
 
-    /**
-     * @param \Spryker\Zed\OauthUserConnector\OauthUserConnectorConfig $oauthUserConnectorConfig
-     */
     public function __construct(OauthUserConnectorConfig $oauthUserConnectorConfig)
     {
         $this->oauthUserConnectorConfig = $oauthUserConnectorConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AuthorizationRequestTransfer $authorizationRequestTransfer
-     *
-     * @return bool
-     */
     public function authorize(AuthorizationRequestTransfer $authorizationRequestTransfer): bool
     {
         $requestData = $authorizationRequestTransfer->getEntityOrFail()->getData();

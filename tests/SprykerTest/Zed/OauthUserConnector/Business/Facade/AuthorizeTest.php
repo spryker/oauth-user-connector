@@ -97,11 +97,6 @@ class AuthorizeTest extends Unit
         ];
     }
 
-    /**
-     * @param bool $isAuthorized
-     *
-     * @return \Spryker\Zed\OauthUserConnectorExtension\Dependency\Plugin\UserTypeOauthScopeAuthorizationCheckerPluginInterface
-     */
     protected function createUserTypeOauthScopeAuthorizationCheckerPluginMock(bool $isAuthorized): UserTypeOauthScopeAuthorizationCheckerPluginInterface
     {
         $userTypeOauthScopeAuthorizationCheckerPluginMock = $this->createMock(UserTypeOauthScopeAuthorizationCheckerPluginInterface::class);

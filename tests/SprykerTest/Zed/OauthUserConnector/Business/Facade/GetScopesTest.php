@@ -59,9 +59,6 @@ class GetScopesTest extends Unit
      */
     protected OauthUserConnectorBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldReturnConfiguratedScopesWithDefaultBackOfficeScopeWhileNoScopesFromPlugins(): void
     {
         // Arrange
@@ -87,9 +84,6 @@ class GetScopesTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnConfiguratedScopesWithScopesFromPlugins(): void
     {
         // Arrange

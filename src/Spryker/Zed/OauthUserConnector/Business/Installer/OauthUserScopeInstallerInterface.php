@@ -9,8 +9,5 @@ namespace Spryker\Zed\OauthUserConnector\Business\Installer;
 
 interface OauthUserScopeInstallerInterface
 {
-    /**
-     * @return void
-     */
     public function install(): void;
 }

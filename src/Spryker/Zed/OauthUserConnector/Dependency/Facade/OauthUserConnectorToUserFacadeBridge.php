@@ -25,32 +25,16 @@ class OauthUserConnectorToUserFacadeBridge implements OauthUserConnectorToUserFa
         $this->userFacade = $userFacade;
     }
 
-    /**
-     * @param string $username
-     *
-     * @return bool
-     */
     public function hasActiveUserByUsername(string $username): bool
     {
         return $this->userFacade->hasActiveUserByUsername($username);
     }
 
-    /**
-     * @param string $password
-     * @param string $hash
-     *
-     * @return bool
-     */
     public function isValidPassword(string $password, string $hash): bool
     {
         return $this->userFacade->isValidPassword($password, $hash);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UserCriteriaTransfer $userCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\UserCollectionTransfer
-     */
     public function getUserCollection(UserCriteriaTransfer $userCriteriaTransfer): UserCollectionTransfer
     {
         return $this->userFacade->getUserCollection($userCriteriaTransfer);
