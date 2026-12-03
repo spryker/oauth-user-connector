@@ -91,6 +91,8 @@ class OauthUserConnectorDependencyProvider extends AbstractBundleDependencyProvi
     }
 
     /**
+     * @api
+     *
      * @return list<\Spryker\Zed\OauthUserConnectorExtension\Dependency\Plugin\UserTypeOauthScopeProviderPluginInterface>
      */
     protected function getUserTypeOauthScopeProviderPlugins(): array
@@ -108,6 +110,8 @@ class OauthUserConnectorDependencyProvider extends AbstractBundleDependencyProvi
     }
 
     /**
+     * @api
+     *
      * @return list<\Spryker\Zed\OauthUserConnectorExtension\Dependency\Plugin\UserTypeOauthScopeAuthorizationCheckerPluginInterface>
      */
     protected function getUserTypeOauthScopeAuthorizationCheckerPlugins(): array
