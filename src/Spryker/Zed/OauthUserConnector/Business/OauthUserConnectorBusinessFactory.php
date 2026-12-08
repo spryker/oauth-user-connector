@@ -14,10 +14,14 @@ use Spryker\Zed\OauthUserConnector\Business\Checker\OauthUserScopeAuthorizationC
 use Spryker\Zed\OauthUserConnector\Business\Checker\OauthUserScopeAuthorizationCheckerInterface;
 use Spryker\Zed\OauthUserConnector\Business\Installer\OauthUserScopeInstaller;
 use Spryker\Zed\OauthUserConnector\Business\Installer\OauthUserScopeInstallerInterface;
+use Spryker\Zed\OauthUserConnector\Business\Provider\IdentityProviderUserProvider;
+use Spryker\Zed\OauthUserConnector\Business\Provider\IdentityProviderUserProviderInterface;
 use Spryker\Zed\OauthUserConnector\Business\Provider\ScopeProvider;
 use Spryker\Zed\OauthUserConnector\Business\Provider\ScopeProviderInterface;
 use Spryker\Zed\OauthUserConnector\Business\Provider\UserProvider;
 use Spryker\Zed\OauthUserConnector\Business\Provider\UserProviderInterface;
+use Spryker\Zed\OauthUserConnector\Business\Reader\UserReader;
+use Spryker\Zed\OauthUserConnector\Business\Reader\UserReaderInterface;
 use Spryker\Zed\OauthUserConnector\Dependency\Facade\OauthUserConnectorToOauthFacadeInterface;
 use Spryker\Zed\OauthUserConnector\Dependency\Facade\OauthUserConnectorToUserFacadeInterface;
 use Spryker\Zed\OauthUserConnector\Dependency\Service\OauthUserConnectorToUtilEncodingServiceInterface;
@@ -33,6 +37,7 @@ class OauthUserConnectorBusinessFactory extends AbstractBusinessFactory
         return new UserProvider(
             $this->getUserFacade(),
             $this->getUtilEncodingService(),
+            $this->createUserReader(),
         );
     }
 
@@ -96,5 +101,27 @@ class OauthUserConnectorBusinessFactory extends AbstractBusinessFactory
     public function getUserTypeOauthScopeAuthorizationCheckerPlugins(): array
     {
         return $this->getProvidedDependency(OauthUserConnectorDependencyProvider::PLUGINS_USER_TYPE_OAUTH_SCOPE_AUTHORIZATION_CHECKER);
+    }
+
+    public function createIdentityProviderUserProvider(): IdentityProviderUserProviderInterface
+    {
+        return new IdentityProviderUserProvider(
+            $this->getOauthUserResourceOwnerResolverPlugins(),
+            $this->createUserReader(),
+            $this->getUtilEncodingService(),
+        );
+    }
+
+    public function createUserReader(): UserReaderInterface
+    {
+        return new UserReader($this->getUserFacade());
+    }
+
+    /**
+     * @return list<\Spryker\Zed\OauthUserConnectorExtension\Dependency\Plugin\OauthUserResourceOwnerResolverPluginInterface>
+     */
+    public function getOauthUserResourceOwnerResolverPlugins(): array
+    {
+        return $this->getProvidedDependency(OauthUserConnectorDependencyProvider::PLUGINS_OAUTH_USER_RESOURCE_OWNER_RESOLVER);
     }
 }

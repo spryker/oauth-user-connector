@@ -17,9 +17,6 @@ class BackofficeUserOauthScopeAuthorizationChecker implements BackofficeUserOaut
      */
     protected const GLUE_REQUEST_USER = 'glueRequestUser';
 
-    /**
-     * @var \Spryker\Zed\OauthUserConnector\OauthUserConnectorConfig
-     */
     protected OauthUserConnectorConfig $oauthUserConnectorConfig;
 
     public function __construct(OauthUserConnectorConfig $oauthUserConnectorConfig)
@@ -42,8 +39,6 @@ class BackofficeUserOauthScopeAuthorizationChecker implements BackofficeUserOaut
 
     /**
      * @param list<string> $authorizedOauthScopes
-     *
-     * @return bool
      */
     protected function isBackofficeUserScopeProvided(array $authorizedOauthScopes): bool
     {

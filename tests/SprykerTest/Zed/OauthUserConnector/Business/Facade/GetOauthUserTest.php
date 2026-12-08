@@ -44,18 +44,10 @@ class GetOauthUserTest extends Unit
      */
     protected const USER_USERNAME_UNKNOWN = 'unknown@spryker.com';
 
-    /**
-     * @var \SprykerTest\Zed\OauthUserConnector\OauthUserConnectorBusinessTester
-     */
     protected OauthUserConnectorBusinessTester $tester;
 
     /**
      * @dataProvider getOauthUserDataProvider
-     *
-     * @param \Generated\Shared\Transfer\OauthUserTransfer $oauthUserTransfer
-     * @param bool $expectedIsSuccess
-     *
-     * @return void
      */
     public function testShouldReturnCorrectOauthUserTransfer(
         OauthUserTransfer $oauthUserTransfer,

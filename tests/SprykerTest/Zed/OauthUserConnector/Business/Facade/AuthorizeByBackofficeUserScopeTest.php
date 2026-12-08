@@ -40,18 +40,10 @@ class AuthorizeByBackofficeUserScopeTest extends Unit
      */
     protected const SCOPE_USER = 'user';
 
-    /**
-     * @var \SprykerTest\Zed\OauthUserConnector\OauthUserConnectorBusinessTester
-     */
     protected OauthUserConnectorBusinessTester $tester;
 
     /**
      * @dataProvider getAuthorizationDataProvider
-     *
-     * @param \Generated\Shared\Transfer\AuthorizationRequestTransfer $authorizationRequestTransfer
-     * @param bool $expectedIsAuthorized
-     *
-     * @return void
      */
     public function testShouldHandleAuthorizationRequest(
         AuthorizationRequestTransfer $authorizationRequestTransfer,

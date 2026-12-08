@@ -43,6 +43,8 @@ class OauthUserConnectorDependencyProvider extends AbstractBundleDependencyProvi
      */
     public const PLUGINS_USER_TYPE_OAUTH_SCOPE_AUTHORIZATION_CHECKER = 'PLUGINS_USER_TYPE_OAUTH_SCOPE_AUTHORIZATION_CHECKER';
 
+    public const string PLUGINS_OAUTH_USER_RESOURCE_OWNER_RESOLVER = 'PLUGINS_OAUTH_USER_RESOURCE_OWNER_RESOLVER';
+
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = $this->addUserFacade($container);
@@ -50,6 +52,7 @@ class OauthUserConnectorDependencyProvider extends AbstractBundleDependencyProvi
         $container = $this->addUtilEncodingService($container);
         $container = $this->addUserTypeOauthScopeProviderPlugins($container);
         $container = $this->addUserTypeOauthScopeAuthorizationCheckerPlugins($container);
+        $container = $this->addOauthUserResourceOwnerResolverPlugins($container);
 
         return $container;
     }
@@ -115,6 +118,25 @@ class OauthUserConnectorDependencyProvider extends AbstractBundleDependencyProvi
      * @return list<\Spryker\Zed\OauthUserConnectorExtension\Dependency\Plugin\UserTypeOauthScopeAuthorizationCheckerPluginInterface>
      */
     protected function getUserTypeOauthScopeAuthorizationCheckerPlugins(): array
+    {
+        return [];
+    }
+
+    protected function addOauthUserResourceOwnerResolverPlugins(Container $container): Container
+    {
+        $container->set(static::PLUGINS_OAUTH_USER_RESOURCE_OWNER_RESOLVER, function () {
+            return $this->getOauthUserResourceOwnerResolverPlugins();
+        });
+
+        return $container;
+    }
+
+    /**
+     * @api
+     *
+     * @return list<\Spryker\Zed\OauthUserConnectorExtension\Dependency\Plugin\OauthUserResourceOwnerResolverPluginInterface>
+     */
+    protected function getOauthUserResourceOwnerResolverPlugins(): array
     {
         return [];
     }

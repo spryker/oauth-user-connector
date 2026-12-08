@@ -8,22 +8,13 @@
 namespace Spryker\Zed\OauthUserConnector\Business\Provider;
 
 use Generated\Shared\Transfer\OauthUserTransfer;
-use Generated\Shared\Transfer\UserConditionsTransfer;
-use Generated\Shared\Transfer\UserCriteriaTransfer;
 use Generated\Shared\Transfer\UserIdentifierTransfer;
-use Generated\Shared\Transfer\UserTransfer;
+use Spryker\Zed\OauthUserConnector\Business\Reader\UserReaderInterface;
 use Spryker\Zed\OauthUserConnector\Dependency\Facade\OauthUserConnectorToUserFacadeInterface;
 use Spryker\Zed\OauthUserConnector\Dependency\Service\OauthUserConnectorToUtilEncodingServiceInterface;
 
 class UserProvider implements UserProviderInterface
 {
-    /**
-     * @uses \Orm\Zed\User\Persistence\Map\SpyUserTableMap::COL_STATUS_ACTIVE
-     *
-     * @var string
-     */
-    protected const USER_STATUS_ACTIVE = 'active';
-
     /**
      * @var \Spryker\Zed\OauthUserConnector\Dependency\Facade\OauthUserConnectorToUserFacadeInterface
      */
@@ -34,12 +25,16 @@ class UserProvider implements UserProviderInterface
      */
     protected $utilEncodingService;
 
+    protected UserReaderInterface $userReader;
+
     public function __construct(
         OauthUserConnectorToUserFacadeInterface $userFacade,
-        OauthUserConnectorToUtilEncodingServiceInterface $utilEncodingService
+        OauthUserConnectorToUtilEncodingServiceInterface $utilEncodingService,
+        UserReaderInterface $userReader,
     ) {
         $this->userFacade = $userFacade;
         $this->utilEncodingService = $utilEncodingService;
+        $this->userReader = $userReader;
     }
 
     public function getOauthUser(OauthUserTransfer $oauthUserTransfer): OauthUserTransfer
@@ -50,7 +45,7 @@ class UserProvider implements UserProviderInterface
             return $oauthUserTransfer;
         }
 
-        $userTransfer = $this->findUserTransfer($oauthUserTransfer);
+        $userTransfer = $this->userReader->findActiveUserByUsername($oauthUserTransfer->getUsernameOrFail());
         if (!$userTransfer) {
             return $oauthUserTransfer;
         }
@@ -65,22 +60,5 @@ class UserProvider implements UserProviderInterface
         return $oauthUserTransfer
             ->setUserIdentifier($this->utilEncodingService->encodeJson($userIdentifierTransfer->toArray()))
             ->setIsSuccess(true);
-    }
-
-    protected function findUserTransfer(OauthUserTransfer $oauthUserTransfer): ?UserTransfer
-    {
-        $userCriteriaTransfer = $this->createUserCriteriaTransfer($oauthUserTransfer->getUsernameOrFail());
-        $userCollectionTransfer = $this->userFacade->getUserCollection($userCriteriaTransfer);
-
-        return $userCollectionTransfer->getUsers()->getIterator()->current();
-    }
-
-    protected function createUserCriteriaTransfer(string $username): UserCriteriaTransfer
-    {
-        $userConditionsTransfer = (new UserConditionsTransfer())
-            ->addStatus(static::USER_STATUS_ACTIVE)
-            ->addUsername($username);
-
-        return (new UserCriteriaTransfer())->setUserConditions($userConditionsTransfer);
     }
 }

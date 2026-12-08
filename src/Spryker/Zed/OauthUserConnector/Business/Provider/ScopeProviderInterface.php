@@ -12,8 +12,6 @@ use Generated\Shared\Transfer\OauthScopeRequestTransfer;
 interface ScopeProviderInterface
 {
     /**
-     * @param \Generated\Shared\Transfer\OauthScopeRequestTransfer $oauthScopeRequestTransfer
-     *
      * @return array<\Generated\Shared\Transfer\OauthScopeTransfer>
      */
     public function getScopes(OauthScopeRequestTransfer $oauthScopeRequestTransfer): array;

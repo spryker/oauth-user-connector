@@ -21,6 +21,13 @@ class OauthUserConnectorConfig extends AbstractBundleConfig
     public const GRANT_TYPE_PASSWORD = 'password';
 
     /**
+     * @api
+     *
+     * @uses \Spryker\Zed\Oauth\OauthConfig::GRANT_TYPE_IDENTITY_PROVIDER
+     */
+    public const string GRANT_TYPE_IDENTITY_PROVIDER = 'identity_provider';
+
+    /**
      * @var string
      */
     protected const SCOPE_USER = 'user';
@@ -48,8 +55,6 @@ class OauthUserConnectorConfig extends AbstractBundleConfig
      * - Returns Oauth scope related to back-office users.
      *
      * @api
-     *
-     * @return string
      */
     public function getBackOfficeUserScope(): string
     {

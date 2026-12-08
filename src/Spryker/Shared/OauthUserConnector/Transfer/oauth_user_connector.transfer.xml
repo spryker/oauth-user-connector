@@ -16,6 +16,8 @@
         <property name="userReference" type="string"/>
         <property name="idUser" type="int"/>
         <property name="password" type="string"/>
+        <property name="username" type="string"/>
+        <property name="uuid" type="string" strict="true"/>
     </transfer>
 
     <transfer name="OauthUser">
@@ -25,6 +27,26 @@
         <property name="userIdentifier" type="string"/>
         <property name="grantType" type="string"/>
         <property name="userReference" type="string"/>
+        <property name="resourceOwner" type="ResourceOwner"/>
+    </transfer>
+
+    <transfer name="ResourceOwner">
+        <property name="provider" type="string"/>
+    </transfer>
+
+    <transfer name="OauthUserResolveRequest" strict="true">
+        <property name="resourceOwner" type="ResourceOwner"/>
+    </transfer>
+
+    <transfer name="OauthUserResolveResponse" strict="true">
+        <property name="user" type="User"/>
+        <property name="isSuccessful" type="bool"/>
+        <property name="isRestricted" type="bool"/>
+        <property name="messages" type="Message[]" singular="message"/>
+    </transfer>
+
+    <transfer name="Message">
+        <property name="value" type="string"/>
     </transfer>
 
     <transfer name="OauthClient">

@@ -15,9 +15,6 @@ use Spryker\Zed\OauthUserConnector\OauthUserConnectorConfig;
 
 class ScopeProvider implements ScopeProviderInterface
 {
-    /**
-     * @var \Spryker\Zed\OauthUserConnector\OauthUserConnectorConfig
-     */
     protected OauthUserConnectorConfig $oauthUserConnectorConfig;
 
     /**
@@ -25,15 +22,10 @@ class ScopeProvider implements ScopeProviderInterface
      */
     protected array $userTypeOauthScopeProviderPlugins;
 
-    /**
-     * @var \Spryker\Zed\OauthUserConnector\Dependency\Service\OauthUserConnectorToUtilEncodingServiceInterface
-     */
     protected OauthUserConnectorToUtilEncodingServiceInterface $utilEncodingService;
 
     /**
-     * @param \Spryker\Zed\OauthUserConnector\OauthUserConnectorConfig $oauthUserConnectorConfig
      * @param list<\Spryker\Zed\OauthUserConnectorExtension\Dependency\Plugin\UserTypeOauthScopeProviderPluginInterface> $userTypeOauthScopeProviderPlugins
-     * @param \Spryker\Zed\OauthUserConnector\Dependency\Service\OauthUserConnectorToUtilEncodingServiceInterface $utilEncodingService
      */
     public function __construct(
         OauthUserConnectorConfig $oauthUserConnectorConfig,
@@ -46,8 +38,6 @@ class ScopeProvider implements ScopeProviderInterface
     }
 
     /**
-     * @param \Generated\Shared\Transfer\OauthScopeRequestTransfer $oauthScopeRequestTransfer
-     *
      * @return array<\Generated\Shared\Transfer\OauthScopeTransfer>
      */
     public function getScopes(OauthScopeRequestTransfer $oauthScopeRequestTransfer): array
@@ -77,7 +67,6 @@ class ScopeProvider implements ScopeProviderInterface
     }
 
     /**
-     * @param \Generated\Shared\Transfer\UserIdentifierTransfer $userIdentifierTransfer
      * @param list<\Generated\Shared\Transfer\OauthScopeTransfer> $oauthScopeTransfers
      *
      * @return list<\Generated\Shared\Transfer\OauthScopeTransfer>
@@ -95,8 +84,6 @@ class ScopeProvider implements ScopeProviderInterface
     }
 
     /**
-     * @param \Generated\Shared\Transfer\UserIdentifierTransfer $userIdentifierTransfer
-     *
      * @return list<\Generated\Shared\Transfer\OauthScopeTransfer>
      */
     protected function getOauthScopeTransfersFromPlugins(UserIdentifierTransfer $userIdentifierTransfer): array

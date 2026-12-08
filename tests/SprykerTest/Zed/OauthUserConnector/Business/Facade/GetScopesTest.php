@@ -54,9 +54,6 @@ class GetScopesTest extends Unit
      */
     protected const NUMBER_OF_DEFAULT_SCOPES = 2;
 
-    /**
-     * @var \SprykerTest\Zed\OauthUserConnector\OauthUserConnectorBusinessTester
-     */
     protected OauthUserConnectorBusinessTester $tester;
 
     public function testShouldReturnConfiguratedScopesWithDefaultBackOfficeScopeWhileNoScopesFromPlugins(): void

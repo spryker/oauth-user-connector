@@ -22,10 +22,6 @@ interface OauthUserConnectorFacadeInterface
      * - Reads user data and provides it for access token.
      *
      * @api
-     *
-     * @param \Generated\Shared\Transfer\OauthUserTransfer $oauthUserTransfer
-     *
-     * @return \Generated\Shared\Transfer\OauthUserTransfer
      */
     public function getOauthUser(OauthUserTransfer $oauthUserTransfer): OauthUserTransfer;
 
@@ -34,8 +30,6 @@ interface OauthUserConnectorFacadeInterface
      * - Returns user scopes.
      *
      * @api
-     *
-     * @param \Generated\Shared\Transfer\OauthScopeRequestTransfer $oauthScopeRequestTransfer
      *
      * @return array<\Generated\Shared\Transfer\OauthScopeTransfer>
      */
@@ -48,8 +42,6 @@ interface OauthUserConnectorFacadeInterface
      * - Skips scope if it already exists in persistent storage.
      *
      * @api
-     *
-     * @return void
      */
     public function installOauthUserScope(): void;
 
@@ -61,10 +53,6 @@ interface OauthUserConnectorFacadeInterface
      * - Returns false in other cases.
      *
      * @api
-     *
-     * @param \Generated\Shared\Transfer\AuthorizationRequestTransfer $authorizationRequestTransfer
-     *
-     * @return bool
      */
     public function authorize(AuthorizationRequestTransfer $authorizationRequestTransfer): bool;
 
@@ -76,10 +64,6 @@ interface OauthUserConnectorFacadeInterface
      * - Returns false in other cases.
      *
      * @api
-     *
-     * @param \Generated\Shared\Transfer\AuthorizationRequestTransfer $authorizationRequestTransfer
-     *
-     * @return bool
      */
     public function authorizeByBackofficeUserScope(AuthorizationRequestTransfer $authorizationRequestTransfer): bool;
 }

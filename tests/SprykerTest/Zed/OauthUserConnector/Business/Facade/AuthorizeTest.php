@@ -28,19 +28,10 @@ use SprykerTest\Zed\OauthUserConnector\OauthUserConnectorBusinessTester;
  */
 class AuthorizeTest extends Unit
 {
-    /**
-     * @var \SprykerTest\Zed\OauthUserConnector\OauthUserConnectorBusinessTester
-     */
     protected OauthUserConnectorBusinessTester $tester;
 
     /**
      * @dataProvider getAuthorizationDataProvider
-     *
-     * @param \Generated\Shared\Transfer\AuthorizationRequestTransfer $authorizationRequestTransfer
-     * @param bool $scopeAuthorizationCheckerPluginResult
-     * @param bool $expectedIsAuthorized
-     *
-     * @return void
      */
     public function testShouldHandleAuthorization(
         AuthorizationRequestTransfer $authorizationRequestTransfer,
